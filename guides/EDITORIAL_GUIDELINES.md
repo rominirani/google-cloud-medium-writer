@@ -130,7 +130,7 @@ Any tutorial with more than ~50 lines of application code should link to a publi
 
 ### SDK, Auth, and Model Freshness Policy
 
-Older snippets actively harm developer trust and cause coding agents to write broken code. Before submitting, verify your draft avoids these common stale patterns:
+Older snippets actively harm developer trust and cause coding agents to write broken code. Because Google Cloud SDKs, model IDs, and CLI flags change continuously, no fixed checklist can stay complete on its own. Always verify your imports, CLI commands, and model names against current official Google Cloud or Firebase documentation right before submitting. As common illustrative examples, watch out for patterns such as:
 
 * **Gemini Python & JS SDKs:** Use the unified `google-genai` Python SDK (`from google import genai`) and `@google/genai` JS/TS SDK, not `google-generativeai` or `@google/generative-ai`.
 * **Model IDs:** Use current GA Gemini models (verify exact model IDs in official docs before publishing). Do not use retired Gemini 1.0 or 1.5 model IDs or deprecated PaLM APIs.

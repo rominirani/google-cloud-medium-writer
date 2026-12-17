@@ -10,7 +10,7 @@
 - [AGENTS.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/AGENTS.md): Workspace contract for coding agents working in this repo.
 - [plugin.json](https://github.com/rominirani/google-cloud-medium-writer/blob/main/plugin.json): Antigravity plugin manifest (see also `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`).
 - [skills/cloud-medium-article-reviewer/SKILL.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/skills/cloud-medium-article-reviewer/SKILL.md): Core reviewer workflow (5 Hard Gates, 100-point rubric, Auto-Fix mode).
-- [skills/cloud-medium-article-reviewer/references/rubric.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/skills/cloud-medium-article-reviewer/references/rubric.md): Quick Spec template, 11-row GCP Deprecation Watchlist, 10x10 scoring anchors, Anti-Slop checklist.
+- [skills/cloud-medium-article-reviewer/references/rubric.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/skills/cloud-medium-article-reviewer/references/rubric.md): Quick Spec template, illustrative freshness examples, 10x10 scoring anchors, Anti-Slop checklist.
 - [guides/EDITORIAL_GUIDELINES.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/EDITORIAL_GUIDELINES.md): Full contributor standards.
 - [guides/REVIEW_RUBRIC.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/REVIEW_RUBRIC.md): Human-readable pre-submission checklist and scoring rubric.
 - [guides/STANDALONE_PROMPT.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/STANDALONE_PROMPT.md): Single copy-paste prompt for ChatGPT, Gemini, and Claude web chat.

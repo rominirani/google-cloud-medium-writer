@@ -34,7 +34,7 @@ When you point `cloud-medium-article-reviewer` at your Markdown draft and compan
 
 1. **G1. No Leaked Secrets or Personal IDs:** Catches API keys (`AIza...`, `sk-...`), private keys, personal emails, or hardcoded personal GCP project IDs instead of `$GOOGLE_CLOUD_PROJECT` and `.env.example`.
 2. **G2. Accessible to Agents:** Staff and funded tutorials are published non-paywalled. Member-only community submissions must link near the top to a public GitHub `README.md` with the complete runnable instructions.
-3. **G3. Current SDKs, Models, CLI Flags, and Auth Patterns:** Flags retired libraries (`google-generativeai`, `@google/generative-ai`), retired Gemini 1.0/1.5 or PaLM models, and downloading service account `.json` keys instead of Application Default Credentials (ADC) or Workload Identity Federation (WIF). It also flags legacy `tabledata.insertAll` and public Cloud Run deploys missing `--region`, `--quiet`, upfront `gcloud services enable`, or `--no-invoker-iam-check`.
+3. **G3. Current SDKs, Models, CLI Flags, and Auth Patterns:** Checks that all SDKs, APIs, model IDs, CLI flags, and auth flows (preferring Application Default Credentials or Workload Identity Federation over long-lived JSON keys) are currently supported in official Google Cloud and Firebase docs. Rather than relying on a static version list, the reviewer verifies commands against official docs (or marks offline items `[VERIFY_AGAINST_DOCS]`) and catches deprecated libraries or brittle interactive CLI snippets.
 4. **G4. Zero Screenshot-Only Code:** Confirms every CLI command, config file, SQL query, and source snippet sits inside fenced text blocks with language tags rather than images.
 5. **G5. Real Engineering Substance:** Checks for genuine hands-on implementation, verified outputs, and concrete tradeoffs rather than generic summary filler.
 
@@ -176,8 +176,8 @@ Reply *"Apply these fixes"* if you want Auto-Fix mode to draft missing blocks, p
 1. **Non-tutorial essays:** Opinion essays, community event recaps, certification reflections, and high-level announcements do not need Quick Spec Blocks, `curl` checks, or companion GitHub repos. Skip the 100-point rubric for essays and apply only the plain-English voice rules.
 2. **Scores come from an LLM:** Because an AI model scores qualitative dimensions (like readability and clarity), results can vary by a few points across models and runs. Use deterministic linters (`bash -n`, `markdownlint`, `vale`) for strict mechanical checks, and run all code and CLI commands yourself before publishing.
 3. **Draft privacy for unreleased posts:** Running a local agent skill or pasting into web chat sends your draft text to that model provider. Do not paste embargoed or confidential company announcements into unapproved public web chats.
-4. **Google Cloud scoped and advisory:** The deprecation watchlist targets Google Cloud and Firebase APIs, so it will not catch stale AWS or Azure SDKs, and it complements rather than replaces human editorial review.
-5. **Rule updates move with cloud releases:** Google Cloud SDKs, model IDs, and `gcloud` flags change regularly, so run `git pull` periodically (or reinstall via `./install.sh`) to pick up watchlist updates.
+4. **Google Cloud scoped and docs-verified:** G3 evaluates against current Google Cloud and Firebase documentation rather than an AWS or Azure deprecation list, and complements rather than replaces human editorial review.
+5. **Cloud SDKs and flags evolve continuously:** Because models, packages, and `gcloud` flags change regularly, the reviewer relies on verifying current official docs rather than a static cutoff list; run `git pull` (or reinstall via `./install.sh`) occasionally for prompt and rubric updates.
 
 ---
 
@@ -193,10 +193,10 @@ Reply *"Apply these fixes"* if you want Auto-Fix mode to draft missing blocks, p
 - **Cause:** Antigravity plugins and Claude Code global skill directories are loaded when a session starts. Asking an already-open session immediately after running `./install.sh` can miss the new files.
 - **Fix:** Start a fresh chat or CLI session, or invoke the skill explicitly by name (`Use cloud-medium-article-reviewer to review draft.md`).
 
-### 3. Hard Gate G2 fails (`Agent Accessibility`) on a Member-only draft, or G3 flags older GCP samples
+### 3. Hard Gate G2 fails (`Agent Accessibility`) on a Member-only draft, or G3 flags outdated GCP samples
 
-- **Cause:** Medium's Member-only paywall blocks AI search crawlers from reading the article body. Meanwhile, AI models trained on older samples still suggest retired packages like `google-generativeai` or `gcloud run deploy --allow-unauthenticated`, which fails when an organization enforces Domain Restricted Sharing.
-- **Fix:** Publish non-paywalled or link near the top to a public GitHub `README.md` with full steps, switch Python imports to `from google import genai` (`google-genai`), enable APIs upfront (`gcloud services enable ... --quiet`), and pass `--region "$REGION" --no-invoker-iam-check --quiet` on public Cloud Run quickstarts.
+- **Cause:** Medium's Member-only paywall blocks AI search crawlers from reading the article body. Meanwhile, AI models trained on older tutorials often suggest deprecated SDKs, retired model IDs, or interactive `gcloud` flags that fail in automation.
+- **Fix:** Publish non-paywalled or link near the top to a public GitHub `README.md` with full steps, and verify every package name, model ID, auth method (ADC/WIF), and non-interactive CLI flag against current official Google Cloud docs before resubmitting (for example, `google-genai` instead of `google-generativeai`, and `--region` + `--quiet` on CLI deploys).
 
 ---
 

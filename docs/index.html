@@ -77,7 +77,7 @@
               <span class="step-num">1</span>
               <div>
                 <strong>Copy the prompt</strong>
-                <p>Click <em>Copy Full Prompt</em> above. It includes all 5 Hard Gates, the Deprecation Watchlist, and the 100-point rubric.</p>
+                <p>Click <em>Copy Full Prompt</em> above. It includes all 5 Hard Gates, freshness and security checks, and the 100-point rubric.</p>
               </div>
             </div>
             <div class="mini-step">
@@ -220,7 +220,7 @@
               <span class="gate-tag">Gate G3</span>
             </div>
             <h3>Current SDKs and CLI Flags</h3>
-            <p>Use <code>google-genai</code> / <code>@google/genai</code>, ADC or Workload Identity Federation, and non-interactive flags like <code>--no-invoker-iam-check --quiet</code>.</p>
+            <p>Uses currently supported SDKs, APIs, models, non-interactive CLI flags, and modern auth (ADC / Workload Identity Federation), verified against current official docs.</p>
           </article>
           <article class="gate-card">
             <div class="gate-head">
@@ -275,7 +275,7 @@
               <tr><td>4</td><td><strong>Verification Steps &amp; Outputs</strong></td><td>Reproducible <code>curl</code>, test, or <code>gcloud describe</code> checks along with sample expected outputs.</td></tr>
               <tr><td>5</td><td><strong>Companion Repo &amp; Agent Handoff</strong></td><td>Public GitHub repo with <code>README.md</code>, <code>.env.example</code>, pinned deps, <code>AGENTS.md</code>, and <code>llms.txt</code>.</td></tr>
               <tr><td>6</td><td><strong>Visual &amp; Diagram Text Captions</strong></td><td>Every diagram or screenshot includes a 2 to 3 sentence text explanation of components, flow, and auth boundaries.</td></tr>
-              <tr><td>7</td><td><strong>Accuracy &amp; Security/IAM Hygiene</strong></td><td>Matches current official docs; uses least-privilege IAM, ADC/WIF, and <code>--no-invoker-iam-check</code> where public access is intentional.</td></tr>
+              <tr><td>7</td><td><strong>Accuracy &amp; Security/IAM Hygiene</strong></td><td>Verified against current official docs; uses least-privilege IAM, current documented flags, ADC/WIF auth, and clear security boundaries.</td></tr>
               <tr><td>8</td><td><strong>Clarity &amp; Honest Tradeoffs</strong></td><td>Clear plain-English mental model plus a dedicated "When NOT to Use This (Tradeoffs)" section.</td></tr>
               <tr><td>9</td><td><strong>Troubleshooting &amp; Error Fixes</strong></td><td>At least 2 concrete error messages or HTTP/IAM codes with root cause and verified fix.</td></tr>
               <tr><td>10</td><td><strong>Plain-English Readability</strong></td><td>Everyday scenario first, acronyms defined on first use, zero marketing fluff, zero Unicode em dashes.</td></tr>

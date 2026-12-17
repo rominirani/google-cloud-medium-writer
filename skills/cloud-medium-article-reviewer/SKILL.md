@@ -29,11 +29,11 @@ If the user passes a local file path, read the full draft before scoring. If the
 
 ## Step 2: Run the 5 Hard Gate Checks
 
-Load `references/rubric.md` for the full checklist and deprecation watchlist. Evaluate all 5 Hard Gates first (Pass or Fail, citing exact evidence):
+Load `references/rubric.md` for the full checklist and non-exhaustive freshness examples. Evaluate all 5 Hard Gates first (Pass or Fail, citing exact evidence):
 
 1. **G1. No Leaked Secrets or Personal IDs:** Scan for API keys (`AIza...`, `sk-...`, `ghp_...`), private key blocks, hardcoded personal GCP project IDs (instead of `$GOOGLE_CLOUD_PROJECT` or `YOUR_PROJECT_ID`), or personal emails.
 2. **G2. Accessible to Agents (Non-Paywalled):** Confirm the post will be non-paywalled, OR if Member-only, verify that a public companion GitHub `README.md` contains the full runnable instructions.
-3. **G3. Current SDKs, Models, CLI Flags & Auth Patterns:** Check imports, install commands, model strings, and `gcloud` commands against the Deprecation Watchlist in `references/rubric.md` (for example, `google-generativeai` instead of `google-genai`, retired Gemini 1.0/1.5 or PaLM models, downloading service account JSON keys instead of ADC/WIF, legacy `tabledata.insertAll`, or public Cloud Run snippets using `--allow-unauthenticated` or interactive prompts without `--region`, `--quiet`, or API preflight).
+3. **G3. Current SDKs, Models, CLI Flags & Auth Patterns:** Verify that all SDK imports, install commands, APIs, model IDs, CLI flags, and authentication patterns are currently supported in official Google Cloud and Firebase documentation (check live docs or web search when available; if offline, mark unverified versions or flags with `[VERIFY_AGAINST_DOCS]`). Flag deprecated libraries, retired model IDs, long-lived service account JSON keys where Application Default Credentials (ADC) or Workload Identity Federation applies, and brittle interactive or outdated CLI commands. Treat the table in `references/rubric.md` as illustrative examples only, not a complete list.
 4. **G4. Zero Screenshot-Only Code:** Verify that all code snippets, SQL queries, configs, and CLI commands are in fenced text blocks with language tags, not trapped inside images or screenshots.
 5. **G5. Real Engineering Substance:** Confirm the draft shows real implementation, verified outputs, or architectural tradeoffs rather than generic AI-generated fluff or product-announcement summaries.
 

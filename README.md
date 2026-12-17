@@ -61,7 +61,7 @@ Once installed, open your article folder or companion repository in your AI agen
 |---|---|
 | **G1. No Leaked Secrets or Personal IDs** | Zero API keys, JSON key blocks, personal emails, or personal GCP project IDs (use `$GOOGLE_CLOUD_PROJECT`, `$REGION`, `.env.example`). |
 | **G2. Accessible to Agents** | Article is non-paywalled, OR a Member-only post links prominently to a public GitHub `README.md` with the complete runnable steps. |
-| **G3. Current SDKs, Models, CLI Flags & Auth** | Flags retired libraries (`google-generativeai`, `@google/generative-ai`), Gemini 1.0/1.5, JSON key downloads (instead of ADC/WIF), legacy `tabledata.insertAll`, and public Cloud Run snippets missing `--region`, `--quiet`, API preflight, or `--no-invoker-iam-check`. |
+| **G3. Current SDKs, Models, CLI Flags & Auth** | Uses currently supported SDKs, APIs, model IDs, non-interactive CLI flags, and modern auth (ADC / Workload Identity Federation rather than downloaded JSON keys), verified against current official docs instead of a static list. |
 | **G4. Zero Screenshot-Only Code** | All CLI commands, configs, SQL, and source snippets live in fenced text code blocks with language tags. |
 | **G5. Real Engineering Substance** | Real code, reproducible outputs, or concrete engineering tradeoffs rather than generic summary filler. |
 
