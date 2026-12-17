@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>Google Cloud Medium Writer Kit | Human + Agent Ready</title>
-  <meta name="description" content="Pre-submission reviewer skill, cross-agent plugin, and rubric for Google Cloud Medium contributors. Works in Antigravity, Claude Code, Cursor, Codex, Copilot, and web chat.">
+  <meta name="description" content="Pre-submission reviewer skill, cross-agent plugin, and zero-install prompt for Google Cloud Medium contributors. Works in Antigravity, Claude Code, Cursor, Codex, Copilot, and any browser AI chat.">
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -18,10 +18,11 @@
         <span>Google Cloud Medium Writer Kit</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#quick-prompt">Prompt Only</a>
+        <a href="#how-it-works">How It Works</a>
         <a href="#install">Install</a>
         <a href="#gates">5 Hard Gates</a>
-        <a href="#rubric">100-Point Rubric</a>
-        <a href="#example">Sample Output</a>
+        <a href="#rubric">Rubric</a>
         <a href="https://github.com/rominirani/google-cloud-medium-writer" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -31,25 +32,108 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Open Agent Skill + Multi-Agent Plugin</p>
+          <p class="eyebrow">Open Agent Skill + Plugin + Zero-Install Prompt</p>
           <h1>Write Google Cloud Articles That Work for Both Humans and AI Agents</h1>
           <p class="lead">
-            Give your draft a 60-second pre-submission check inside whichever AI coding agent or browser chat you already use. Catch leaked project IDs, deprecated SDKs, missing verification steps, interactive CLI traps, and unclear tradeoffs before you submit.
+            Give your draft a 60-second pre-submission review before submitting to Google Cloud Medium. Catch leaked project IDs, stale SDKs, interactive CLI traps, missing verification commands, and unclear tradeoffs automatically.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#install">Install in 60 Seconds</a>
-            <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/EDITORIAL_GUIDELINES.md" rel="noopener noreferrer">Read Editorial Guidelines</a>
-            <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/STANDALONE_PROMPT.md" rel="noopener noreferrer">Web Chat Prompt</a>
+            <a class="btn btn-primary" href="#install">Install in Your Agent</a>
+            <a class="btn btn-warm" href="#quick-prompt">Just Want the Prompt?</a>
+            <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer" rel="noopener noreferrer">GitHub Repo</a>
           </div>
         </div>
-        <div class="hero-card" aria-label="Quick summary">
-          <h2>What You Get</h2>
-          <ul class="check-list">
-            <li><strong>5 Hard Gates:</strong> Secrets, paywall accessibility, current SDKs and flags, text-based code blocks, and real substance.</li>
-            <li><strong>100-Point Scorecard:</strong> 10 clear checks from problem-first titles to error-to-fix coverage.</li>
-            <li><strong>Auto-Fix Mode:</strong> Generates your Quick Spec Block, problem-first headings, diagram captions, and companion <code>AGENTS.md</code> / <code>llms.txt</code>.</li>
-            <li><strong>Zero Lock-In:</strong> Runs in Antigravity, Claude Code, Cursor, Codex, Copilot, or any web chat.</li>
-          </ul>
+
+        <div class="hero-visual">
+          <figure class="illustration-frame">
+            <img src="./hero-illustration.jpg" alt="Illustration of a developer writing technical code on a laptop with a geometric AI assistant helping turn code into a verified cloud deployment" width="1152" height="864">
+          </figure>
+          <div class="chip-bar" aria-label="Kit highlights">
+            <span class="highlight-chip">5 Hard Gates</span>
+            <span class="highlight-chip">100-Point Rubric</span>
+            <span class="highlight-chip">Auto-Fix Mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-prompt" class="section prompt-spotlight">
+      <div class="container">
+        <div class="spotlight-card">
+          <div class="spotlight-header">
+            <div>
+              <p class="spotlight-pill">Zero Install | ChatGPT, Gemini, Claude.ai, or Any Browser Chat</p>
+              <h2>No Install Needed? Just Copy the Full Reviewer Prompt</h2>
+              <p class="muted">Prefer to skip plugins and CLIs? Copy the complete reviewer prompt below, paste it into any AI chat window, and drop your draft right underneath.</p>
+            </div>
+            <div class="spotlight-actions">
+              <button type="button" class="btn btn-primary copy-btn" data-copy-target="standalone-prompt-code">Copy Full Prompt</button>
+              <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/STANDALONE_PROMPT.md" rel="noopener noreferrer">Open Raw on GitHub</a>
+            </div>
+          </div>
+
+          <div class="mini-steps" aria-label="How to use the standalone prompt">
+            <div class="mini-step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Copy the prompt</strong>
+                <p>Click <em>Copy Full Prompt</em> above. It includes all 5 Hard Gates, the Deprecation Watchlist, and the 100-point rubric.</p>
+              </div>
+            </div>
+            <div class="mini-step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Paste into any AI chat</strong>
+                <p>Works directly in ChatGPT, Gemini, Claude.ai, or your company's internal AI chat without installing anything.</p>
+              </div>
+            </div>
+            <div class="mini-step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Paste your draft underneath</strong>
+                <p>Replace <code>[PASTE YOUR DRAFT HERE]</code> with your Markdown or article text and get your line-by-line scorecard.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block-wrap prompt-box-wrap">
+            <div class="code-header">
+              <span>Complete Standalone Reviewer Prompt (guides/STANDALONE_PROMPT.md)</span>
+              <button type="button" class="copy-btn" data-copy-target="standalone-prompt-code">Copy Full Prompt</button>
+            </div>
+            <pre class="prompt-scroll"><code id="standalone-prompt-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How the Pre-Submission Check Works</h2>
+          <p>From rough draft to verified, human-friendly and agent-ready tutorial in three simple steps.</p>
+        </div>
+
+        <figure class="workflow-frame">
+          <img src="./workflow-illustration.jpg" alt="Three-step workflow: rough draft with warnings and lock, magnifying glass and sparkles scanning code brackets and checklist, and finished verified document shared with both human and AI readers" width="1344" height="756">
+        </figure>
+
+        <div class="workflow-steps">
+          <article class="workflow-card">
+            <span class="step-tag">Step 1</span>
+            <h3>Bring Your Draft and Repo</h3>
+            <p>Point the skill at your Markdown draft and optional companion GitHub repository (or paste your draft below the standalone prompt).</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-tag">Step 2</span>
+            <h3>Check 5 Hard Gates and 100 Points</h3>
+            <p>The reviewer scans for secrets, paywalls, deprecated GCP SDKs or CLI flags, screenshot-only code, and missing verification steps.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-tag">Step 3</span>
+            <h3>Auto-Fix and Submit Ready</h3>
+            <p>Apply targeted fixes, generate a Quick Spec Block or companion <code>AGENTS.md</code> and <code>llms.txt</code>, and re-score before submitting.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -57,8 +141,8 @@
     <section id="install" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Choose Your AI Agent</h2>
-          <p>Select the tool you write in to see the exact setup command, target path, and starter prompt.</p>
+          <h2>Or Install Directly in Your Coding Agent</h2>
+          <p>Select your coding agent to see the setup command, target directory, and starter prompt.</p>
         </div>
 
         <div class="agent-picker" data-agent-picker>
@@ -67,7 +151,7 @@
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="claude">Claude Code</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="cursor">Cursor</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="codex">Codex / Copilot</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="web">Web Chat (Zero Install)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="web">Web Chat (Prompt Only)</button>
           </div>
 
           <div class="panel-card" role="tabpanel">
@@ -89,7 +173,7 @@
 
             <div class="code-block-wrap">
               <div class="code-header">
-                <span>Starter Prompt</span>
+                <span id="panel-prompt-label">Starter Prompt</span>
                 <button type="button" class="copy-btn" data-copy-target="panel-prompt-code">Copy Prompt</button>
               </div>
               <pre><code id="panel-prompt-code"></code></pre>
@@ -109,27 +193,52 @@
         </div>
         <div class="gates-grid">
           <article class="gate-card">
-            <span class="gate-tag">Gate G1</span>
+            <div class="gate-head">
+              <span class="gate-icon gate-icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <span class="gate-tag">Gate G1</span>
+            </div>
             <h3>No Secrets or Personal IDs</h3>
             <p>Zero API keys, OAuth secrets, JSON key blocks, personal emails, or hardcoded project IDs. Use <code>$GOOGLE_CLOUD_PROJECT</code> and <code>.env.example</code>.</p>
           </article>
           <article class="gate-card">
-            <span class="gate-tag">Gate G2</span>
+            <div class="gate-head">
+              <span class="gate-icon gate-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </span>
+              <span class="gate-tag">Gate G2</span>
+            </div>
             <h3>Accessible to AI Agents</h3>
             <p>Publish non-paywalled on Medium, or link near the top to a public GitHub <code>README.md</code> with the complete runnable instructions.</p>
           </article>
           <article class="gate-card">
-            <span class="gate-tag">Gate G3</span>
-            <h3>Current SDKs &amp; CLI Flags</h3>
+            <div class="gate-head">
+              <span class="gate-icon gate-icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span class="gate-tag">Gate G3</span>
+            </div>
+            <h3>Current SDKs and CLI Flags</h3>
             <p>Use <code>google-genai</code> / <code>@google/genai</code>, ADC or Workload Identity Federation, and non-interactive flags like <code>--no-invoker-iam-check --quiet</code>.</p>
           </article>
           <article class="gate-card">
-            <span class="gate-tag">Gate G4</span>
+            <div class="gate-head">
+              <span class="gate-icon gate-icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="gate-tag">Gate G4</span>
+            </div>
             <h3>Zero Screenshot-Only Code</h3>
             <p>Keep all CLI commands, configs, SQL queries, and code snippets inside fenced text blocks with language tags. Screenshots only supplement text.</p>
           </article>
           <article class="gate-card">
-            <span class="gate-tag">Gate G5</span>
+            <div class="gate-head">
+              <span class="gate-icon gate-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <span class="gate-tag">Gate G5</span>
+            </div>
             <h3>Real Engineering Substance</h3>
             <p>Show working code, verified outputs, or real architectural tradeoffs rather than thin press-release summaries or buzzword filler.</p>
           </article>
@@ -214,6 +323,7 @@ Reply "Apply these fixes" to auto-generate the Quick Spec Block, updated code bl
         <a href="https://github.com/rominirani/google-cloud-medium-writer" rel="noopener noreferrer">GitHub Repository</a>
         <a href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/EDITORIAL_GUIDELINES.md" rel="noopener noreferrer">Editorial Guidelines</a>
         <a href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/REVIEW_RUBRIC.md" rel="noopener noreferrer">Full Rubric</a>
+        <a href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/STANDALONE_PROMPT.md" rel="noopener noreferrer">Web Chat Prompt</a>
         <a href="https://medium.com/google-cloud" rel="noopener noreferrer">Google Cloud Medium</a>
       </div>
     </div>
