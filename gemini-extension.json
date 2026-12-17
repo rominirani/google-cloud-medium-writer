@@ -1,6 +1,0 @@
-{
-  "name": "google-cloud-medium-writer",
-  "version": "1.0.0",
-  "description": "Pre-submission reviewer skill and rubric for Google Cloud Medium contributors so articles work well for both humans and AI coding agents.",
-  "contextFileName": "GEMINI.md"
-}

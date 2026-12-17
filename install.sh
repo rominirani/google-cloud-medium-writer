@@ -20,7 +20,7 @@ Usage: ./install.sh [OPTIONS]
 Install the Google Cloud Medium article reviewer skill or plugin for your AI agent.
 
 Options:
-  --agent <name>     One of: antigravity, claude, gemini, cursor, codex, copilot, all (default: all)
+  --agent <name>     One of: antigravity, claude, cursor, codex, copilot, all (default: all)
   --project <dir>    Install into a specific project directory instead of global user config
   --dry-run          Print planned file copies without writing anything
   -h, --help         Show this help text
@@ -31,7 +31,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --agent)
       if [[ $# -lt 2 || -z "${2:-}" || "${2}" == --* ]]; then
-        echo "Error: --agent requires a value (antigravity|claude|gemini|cursor|codex|copilot|all)" >&2
+        echo "Error: --agent requires a value (antigravity|claude|cursor|codex|copilot|all)" >&2
         exit 1
       fi
       AGENT="$2"
@@ -113,25 +113,6 @@ install_claude() {
   fi
 }
 
-install_gemini() {
-  if command -v gemini >/dev/null 2>&1 && [[ -z "${PROJECT_DIR}" ]]; then
-    if [[ "${DRY_RUN}" -eq 1 ]]; then
-      echo "[dry-run] Would link Gemini CLI extension from ${SCRIPT_DIR} (gemini extensions link)"
-    else
-      if gemini extensions link "${SCRIPT_DIR}"; then
-        echo "[installed] Linked Gemini CLI extension from ${SCRIPT_DIR}"
-        return 0
-      fi
-    fi
-  fi
-
-  if [[ -n "${PROJECT_DIR}" ]]; then
-    install_skill_to "${PROJECT_DIR}/.gemini/skills/${SKILL_NAME}"
-  else
-    install_skill_to "${HOME}/.gemini/skills/${SKILL_NAME}"
-  fi
-}
-
 install_cursor() {
   if [[ -n "${PROJECT_DIR}" ]]; then
     install_skill_to "${PROJECT_DIR}/.cursor/skills/${SKILL_NAME}"
@@ -159,14 +140,12 @@ install_copilot() {
 case "${AGENT}" in
   antigravity) install_antigravity ;;
   claude) install_claude ;;
-  gemini) install_gemini ;;
   cursor) install_cursor ;;
   codex) install_codex ;;
   copilot) install_copilot ;;
   all)
     install_antigravity
     install_claude
-    install_gemini
     install_cursor
     install_codex
     install_copilot

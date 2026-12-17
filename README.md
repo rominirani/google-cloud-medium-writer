@@ -16,7 +16,6 @@ This kit ships in the open Agent Skills format alongside native manifests for ma
 |---|---|---|
 | **Antigravity** | `./install.sh --agent antigravity` (or clone into `~/.gemini/config/plugins/google-cloud-medium-writer`) | Full plugin (`plugin.json`, `assets/logo.svg`, `cloud-medium-article-reviewer` skill) |
 | **Claude Code** | In Claude Code 2.1.275+:<br>`/plugin install google-cloud-medium-writer --marketplace rominirani/google-cloud-medium-writer`<br>(Or run `./install.sh --agent claude`) | Plugin or `~/.claude/skills/cloud-medium-article-reviewer/` |
-| **Gemini CLI** | `gemini extensions install https://github.com/rominirani/google-cloud-medium-writer`<br>Or run `./install.sh --agent gemini` | Extension (`gemini-extension.json`, `GEMINI.md`, skill) |
 | **Cursor** | `./install.sh --agent cursor` (or `./install.sh --agent cursor --project /path/to/repo`) | `~/.cursor/skills/cloud-medium-article-reviewer/` (or `<repo>/.cursor/skills/`) |
 | **OpenAI Codex CLI** | `./install.sh --agent codex` (or `--project /path/to/repo`) | `~/.codex/skills/cloud-medium-article-reviewer/` (or `<repo>/.agents/skills/`) |
 | **GitHub Copilot** | `./install.sh --agent copilot --project /path/to/repo` | `<repo>/.github/skills/cloud-medium-article-reviewer/` |
@@ -37,7 +36,6 @@ Remove the skill directory or run the matching uninstall command for your tool:
 
 - **Antigravity:** `rm -rf ~/.gemini/config/plugins/google-cloud-medium-writer` (or `<repo>/.agents/skills/cloud-medium-article-reviewer`)
 - **Claude Code:** `/plugin uninstall google-cloud-medium-writer` (or `rm -rf ~/.claude/skills/cloud-medium-article-reviewer` / `<repo>/.claude/skills/cloud-medium-article-reviewer`)
-- **Gemini CLI:** `gemini extensions uninstall google-cloud-medium-writer` (and `rm -rf ~/.gemini/skills/cloud-medium-article-reviewer` if installed via fallback)
 - **Cursor / Codex / Copilot:** `rm -rf ~/.cursor/skills/cloud-medium-article-reviewer ~/.codex/skills/cloud-medium-article-reviewer ~/.copilot/skills/cloud-medium-article-reviewer` (or per-project: `<repo>/.cursor/skills/`, `<repo>/.agents/skills/`, `<repo>/.github/skills/`)
 
 ---
@@ -92,6 +90,6 @@ Verdicts: **85-100** (all Gates Pass) = **Publish Ready**; **65-84** = **Revisio
 - [guides/STANDALONE_PROMPT.md](guides/STANDALONE_PROMPT.md): Single copy-paste prompt for web-based AI chat tools.
 - [blog/introducing-google-cloud-medium-writer-kit.md](blog/introducing-google-cloud-medium-writer-kit.md): Walkthrough and announcement post.
 - [docs/](docs/index.html): Static GitHub Pages landing site.
-- `plugin.json`, `.claude-plugin/`, `gemini-extension.json`: Native agent manifests.
+- `plugin.json`, `.claude-plugin/`: Native Antigravity and Claude Code plugin manifests.
 - [install.sh](install.sh): Cross-agent installer script.
 - [LICENSE](LICENSE): Apache 2.0.

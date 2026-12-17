@@ -155,6 +155,6 @@ To make Google Cloud Medium more useful for both humans and coding agents, we pr
 
 ## 5. Run the Pre-Submission Agent Review Before You Submit
 
-Do not guess whether your draft meets these standards. Run the portable **`cloud-medium-article-reviewer`** skill in Antigravity, Claude Code, Gemini CLI, Cursor, Codex, or web chat before submitting to the Google Cloud Medium queue.
+Do not guess whether your draft meets these standards. Run the portable **`cloud-medium-article-reviewer`** skill in Antigravity, Claude Code, Cursor, Codex, or web chat before submitting to the Google Cloud Medium queue.
 
 See the root [README.md](../README.md) or [STANDALONE_PROMPT.md](STANDALONE_PROMPT.md) to get started in under a minute.

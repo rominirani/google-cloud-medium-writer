@@ -4,11 +4,10 @@
 
 ## Install & Entry Points
 
-- [README.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/README.md): Setup and uninstall instructions for Antigravity, Claude Code, Gemini CLI, Cursor, Codex, Copilot, and web chat.
+- [README.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/README.md): Setup and uninstall instructions for Antigravity, Claude Code, Cursor, Codex, Copilot, and web chat.
 - [install.sh](https://github.com/rominirani/google-cloud-medium-writer/blob/main/install.sh): Cross-agent installer supporting `--agent`, `--project`, and `--dry-run`.
 - [docs/index.html](https://rominirani.github.io/google-cloud-medium-writer/): Interactive GitHub Pages landing site and agent selector.
 - [AGENTS.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/AGENTS.md): Workspace contract for coding agents working in this repo.
-- [GEMINI.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/GEMINI.md): Gemini CLI extension instructions bundled via `gemini-extension.json`.
 - [plugin.json](https://github.com/rominirani/google-cloud-medium-writer/blob/main/plugin.json): Antigravity plugin manifest (see also `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`).
 - [skills/cloud-medium-article-reviewer/SKILL.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/skills/cloud-medium-article-reviewer/SKILL.md): Core reviewer workflow (5 Hard Gates, 100-point rubric, Auto-Fix mode).
 - [skills/cloud-medium-article-reviewer/references/rubric.md](https://github.com/rominirani/google-cloud-medium-writer/blob/main/skills/cloud-medium-article-reviewer/references/rubric.md): Quick Spec template, 11-row GCP Deprecation Watchlist, 10x10 scoring anchors, Anti-Slop checklist.

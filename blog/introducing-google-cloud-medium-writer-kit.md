@@ -8,8 +8,8 @@ To help contributors catch those issues before submitting, the Google Cloud Medi
 > - **Problem Solved:** Pre-check technical blog drafts and companion GitHub repositories so they work reliably for both human engineers and AI coding agents.
 > - **Topics Covered by the Rubric:** Cloud Run, Vertex AI / Gemini API, BigQuery, Cloud SQL, Firebase Hosting & App Hosting, IAM, Artifact Registry (none required to run the reviewer itself).
 > - **Kit Version:** `v1.0.0` (Open Agent Skills `SKILL.md` format).
-> - **Supported Agents & CLI Tools:** Antigravity, Claude Code (`>= 2.1.275` for single-step `--marketplace` install; verified on `2.1.323`), Gemini CLI, Cursor, Codex, GitHub Copilot, Node.js (`npx skills`), Bash.
-> - **Tested On:** December 2026 (`claude plugin validate --profile directory .`, `gemini extensions validate .`, `bash -n install.sh`, `node --check docs/app.js`).
+> - **Supported Agents & CLI Tools:** Antigravity, Claude Code (`>= 2.1.275` for single-step `--marketplace` install; verified on `2.1.323`), Cursor, Codex, GitHub Copilot, Node.js (`npx skills`), Bash.
+> - **Tested On:** December 2026 (`claude plugin validate --profile directory .`, `bash -n install.sh`, `node --check docs/app.js`).
 > - **Prerequisites & Permissions:** Local Git and bash shell (or zero prerequisites when using the standalone web prompt); no Google Cloud billing or IAM permissions required.
 > - **Companion Repo & Agent Handoff:** `https://github.com/rominirani/google-cloud-medium-writer` (includes `AGENTS.md`, `llms.txt`, and `./install.sh`).
 
@@ -57,7 +57,7 @@ The reviewer scores ten dimensions (`0` to `10` each) and quotes the exact line 
 
 ## Step 1: Install the Reviewer in Your Preferred AI Agent
 
-Pick whichever coding agent or chat interface you already use. For skill-based tools, `./install.sh` copies only the skill or plugin bundle files and never edits `config.json` or `settings.json`. For Gemini CLI, it runs `gemini extensions link` so Gemini CLI registers the local extension in your Gemini CLI config.
+Pick whichever coding agent or chat interface you already use. `./install.sh` copies only the skill or Antigravity plugin bundle files and never edits `config.json` or `settings.json`.
 
 ### Option A: Antigravity, Cursor, Codex, or Copilot (`install.sh`)
 
@@ -70,7 +70,7 @@ cd google-cloud-medium-writer
 # Preview without writing files
 ./install.sh --dry-run --agent antigravity
 
-# Install globally for your preferred tool (antigravity | claude | gemini | cursor | codex | copilot | all)
+# Install globally for your preferred tool (antigravity | claude | cursor | codex | copilot | all)
 ./install.sh --agent antigravity
 ```
 
@@ -109,15 +109,7 @@ cd google-cloud-medium-writer
 claude --plugin-dir .
 ```
 
-### Option C: Gemini CLI Extension
-
-Install from GitHub with one command, then restart Gemini CLI:
-
-```bash
-gemini extensions install https://github.com/rominirani/google-cloud-medium-writer
-```
-
-### Option D: Universal Skills CLI (`npx skills`) or Browser Chat
+### Option C: Universal Skills CLI (`npx skills`) or Browser Chat
 
 For agents supporting the open `.agents/skills/` convention:
 
@@ -134,7 +126,6 @@ When you want to remove the skill or plugin:
 
 - **Antigravity:** `rm -rf ~/.gemini/config/plugins/google-cloud-medium-writer` (or `<repo>/.agents/skills/cloud-medium-article-reviewer` for project installs)
 - **Claude Code:** Run `/plugin uninstall google-cloud-medium-writer` (or `rm -rf ~/.claude/skills/cloud-medium-article-reviewer`)
-- **Gemini CLI:** `gemini extensions uninstall google-cloud-medium-writer` (and `rm -rf ~/.gemini/skills/cloud-medium-article-reviewer` if installed via the fallback skill copy)
 - **Cursor:** `rm -rf ~/.cursor/skills/cloud-medium-article-reviewer` (or `<repo>/.cursor/skills/cloud-medium-article-reviewer`)
 - **Codex:** `rm -rf ~/.codex/skills/cloud-medium-article-reviewer` (or `<repo>/.agents/skills/cloud-medium-article-reviewer`)
 - **GitHub Copilot:** `rm -rf ~/.copilot/skills/cloud-medium-article-reviewer` (or `<repo>/.github/skills/cloud-medium-article-reviewer`)
@@ -152,11 +143,8 @@ Use cloud-medium-article-reviewer to review draft.md and this repository before 
 To confirm the skill or plugin is active in your CLI before reviewing:
 
 ```bash
-# Claude Code
+# Confirm Claude Code loaded the plugin
 claude plugin list
-
-# Gemini CLI
-gemini extensions list
 ```
 
 When we ran `cloud-medium-article-reviewer` against an earlier draft of this very post inside Claude Code, it produced this abridged scorecard and caught real issues in our `llms.txt` and uninstall paths:
@@ -179,7 +167,7 @@ G5 Real Engineering Substance: PASS
 
 Reply *"Apply these fixes"* if you want Auto-Fix mode to draft missing blocks, plain-text diagram captions, or companion `AGENTS.md` and `llms.txt` files for you to verify locally.
 
-*(Note for contributors maintaining the kit repo itself: after editing manifests, run `claude plugin validate --profile directory .` and `gemini extensions validate .` from the repo root as documented in `AGENTS.md`.)*
+*(Note for contributors maintaining the kit repo itself: after editing manifests, run `claude plugin validate --profile directory .` from the repo root as documented in `AGENTS.md`.)*
 
 ---
 
@@ -189,7 +177,7 @@ Reply *"Apply these fixes"* if you want Auto-Fix mode to draft missing blocks, p
 2. **Scores come from an LLM:** Because an AI model scores qualitative dimensions (like readability and clarity), results can vary by a few points across models and runs. Use deterministic linters (`bash -n`, `markdownlint`, `vale`) for strict mechanical checks, and run all code and CLI commands yourself before publishing.
 3. **Draft privacy for unreleased posts:** Running a local agent skill or pasting into web chat sends your draft text to that model provider. Do not paste embargoed or confidential company announcements into unapproved public web chats.
 4. **Google Cloud scoped and advisory:** The deprecation watchlist targets Google Cloud and Firebase APIs, so it will not catch stale AWS or Azure SDKs, and it complements rather than replaces human editorial review.
-5. **Rule updates move with cloud releases:** Google Cloud SDKs, model IDs, and `gcloud` flags change regularly, so run `git pull` (or `gemini extensions update`) periodically to pull watchlist updates.
+5. **Rule updates move with cloud releases:** Google Cloud SDKs, model IDs, and `gcloud` flags change regularly, so run `git pull` periodically (or reinstall via `./install.sh`) to pick up watchlist updates.
 
 ---
 
@@ -202,7 +190,7 @@ Reply *"Apply these fixes"* if you want Auto-Fix mode to draft missing blocks, p
 
 ### 2. Installed skill does not trigger on the first prompt
 
-- **Cause:** Antigravity plugins, Gemini CLI extensions, and Claude Code global skill directories are loaded when a session starts. Asking an already-open session immediately after running `./install.sh` can miss the new files.
+- **Cause:** Antigravity plugins and Claude Code global skill directories are loaded when a session starts. Asking an already-open session immediately after running `./install.sh` can miss the new files.
 - **Fix:** Start a fresh chat or CLI session, or invoke the skill explicitly by name (`Use cloud-medium-article-reviewer to review draft.md`).
 
 ### 3. Hard Gate G2 fails (`Agent Accessibility`) on a Member-only draft, or G3 flags older GCP samples

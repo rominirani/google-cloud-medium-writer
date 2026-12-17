@@ -27,19 +27,6 @@ const AGENT_DATA = {
     prompt: "Use cloud-medium-article-reviewer to review draft.md and this repository before I submit to Google Cloud Medium.",
     note: "Also works for a single test session from inside the cloned repo via: claude --plugin-dir .",
   },
-  gemini: {
-    title: "Gemini CLI",
-    subtitle: "Install as a Gemini CLI extension directly from GitHub with full GEMINI.md context.",
-    badge: "Extension + Skill",
-    install: [
-      "gemini extensions install https://github.com/rominirani/google-cloud-medium-writer",
-      "",
-      "# Or link a local clone:",
-      "./install.sh --agent gemini",
-    ].join("\n"),
-    prompt: "Use cloud-medium-article-reviewer to score draft.md against the 5 Hard Gates and 100-point rubric.",
-    note: "Restart your Gemini CLI session after installing or linking the extension.",
-  },
   cursor: {
     title: "Cursor",
     subtitle: "Add the portable Agent Skill globally or inside your tutorial companion repository.",
