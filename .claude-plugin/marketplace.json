@@ -1,0 +1,17 @@
+{
+  "name": "google-cloud-medium-writer-marketplace",
+  "owner": {
+    "name": "Romin Irani"
+  },
+  "metadata": {
+    "description": "Pre-submission review skill and editorial standards for Google Cloud Medium contributors.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "google-cloud-medium-writer",
+      "source": "./",
+      "description": "Reviews Google Cloud Medium drafts and companion repos against the 5 Hard Gates and 100-point Human + Agent Ready rubric."
+    }
+  ]
+}

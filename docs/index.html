@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>Google Cloud Medium Writer Kit | Human + Agent Ready</title>
+  <meta name="description" content="Pre-submission reviewer skill, multi-agent plugin, and rubric for Google Cloud Medium contributors. Works in Antigravity, Claude Code, Gemini CLI, Cursor, Codex, Copilot, and web chat.">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="./logo.svg" alt="Google Cloud Medium Writer Kit logo" width="36" height="36">
+        <span>Google Cloud Medium Writer Kit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#install">Install</a>
+        <a href="#gates">5 Hard Gates</a>
+        <a href="#rubric">100-Point Rubric</a>
+        <a href="#example">Sample Output</a>
+        <a href="https://github.com/rominirani/google-cloud-medium-writer" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open Agent Skill + Multi-Agent Plugin</p>
+          <h1>Write Google Cloud Articles That Work for Both Humans and AI Agents</h1>
+          <p class="lead">
+            Give your draft a 60-second pre-submission check inside whichever AI coding agent or browser chat you already use. Catch leaked project IDs, deprecated SDKs, missing verification steps, interactive CLI traps, and unclear tradeoffs before you submit.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Install in 60 Seconds</a>
+            <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/EDITORIAL_GUIDELINES.md" rel="noopener noreferrer">Read Editorial Guidelines</a>
+            <a class="btn btn-secondary" href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/STANDALONE_PROMPT.md" rel="noopener noreferrer">Web Chat Prompt</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Quick summary">
+          <h2>What You Get</h2>
+          <ul class="check-list">
+            <li><strong>5 Hard Gates:</strong> Secrets, paywall accessibility, current SDKs and flags, text-based code blocks, and real substance.</li>
+            <li><strong>100-Point Scorecard:</strong> 10 clear checks from problem-first titles to error-to-fix coverage.</li>
+            <li><strong>Auto-Fix Mode:</strong> Generates your Quick Spec Block, problem-first headings, diagram captions, and companion <code>AGENTS.md</code> / <code>llms.txt</code>.</li>
+            <li><strong>Zero Lock-In:</strong> Runs in Antigravity, Claude Code, Gemini CLI, Cursor, Codex, Copilot, or any web chat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Choose Your AI Agent</h2>
+          <p>Select the tool you write in to see the exact setup command, target path, and starter prompt.</p>
+        </div>
+
+        <div class="agent-picker" data-agent-picker>
+          <div class="tab-bar" role="tablist" aria-label="AI Agents">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-agent="antigravity">Antigravity</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="claude">Claude Code</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="gemini">Gemini CLI</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="cursor">Cursor</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="codex">Codex / Copilot</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-agent="web">Web Chat (Zero Install)</button>
+          </div>
+
+          <div class="panel-card" role="tabpanel">
+            <div class="panel-top">
+              <div>
+                <h3 id="panel-title">Antigravity</h3>
+                <p id="panel-subtitle" class="muted"></p>
+              </div>
+              <span id="panel-badge" class="badge"></span>
+            </div>
+
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>Setup Command</span>
+                <button type="button" class="copy-btn" data-copy-target="panel-install-code">Copy Command</button>
+              </div>
+              <pre><code id="panel-install-code"></code></pre>
+            </div>
+
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>Starter Prompt</span>
+                <button type="button" class="copy-btn" data-copy-target="panel-prompt-code">Copy Prompt</button>
+              </div>
+              <pre><code id="panel-prompt-code"></code></pre>
+            </div>
+
+            <p id="panel-note" class="panel-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gates" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>The 5 Hard Gates</h2>
+          <p>Every tutorial must pass all five Hard Gates before publishing, regardless of its score out of 100.</p>
+        </div>
+        <div class="gates-grid">
+          <article class="gate-card">
+            <span class="gate-tag">Gate G1</span>
+            <h3>No Secrets or Personal IDs</h3>
+            <p>Zero API keys, OAuth secrets, JSON key blocks, personal emails, or hardcoded project IDs. Use <code>$GOOGLE_CLOUD_PROJECT</code> and <code>.env.example</code>.</p>
+          </article>
+          <article class="gate-card">
+            <span class="gate-tag">Gate G2</span>
+            <h3>Accessible to AI Agents</h3>
+            <p>Publish non-paywalled on Medium, or link near the top to a public GitHub <code>README.md</code> with the complete runnable instructions.</p>
+          </article>
+          <article class="gate-card">
+            <span class="gate-tag">Gate G3</span>
+            <h3>Current SDKs &amp; CLI Flags</h3>
+            <p>Use <code>google-genai</code> / <code>@google/genai</code>, ADC or Workload Identity Federation, and non-interactive flags like <code>--no-invoker-iam-check --quiet</code>.</p>
+          </article>
+          <article class="gate-card">
+            <span class="gate-tag">Gate G4</span>
+            <h3>Zero Screenshot-Only Code</h3>
+            <p>Keep all CLI commands, configs, SQL queries, and code snippets inside fenced text blocks with language tags. Screenshots only supplement text.</p>
+          </article>
+          <article class="gate-card">
+            <span class="gate-tag">Gate G5</span>
+            <h3>Real Engineering Substance</h3>
+            <p>Show working code, verified outputs, or real architectural tradeoffs rather than thin press-release summaries or buzzword filler.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubric" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>100-Point Pre-Submission Rubric</h2>
+          <p>Ten dimensions scored from 0 to 10 with line-quoted evidence so you know exactly what to improve.</p>
+        </div>
+
+        <div class="verdict-strip" role="list" aria-label="Verdict thresholds">
+          <div class="verdict-pill verdict-pass" role="listitem"><strong>85 to 100 + All Gates Pass</strong><span>Publish Ready</span></div>
+          <div class="verdict-pill verdict-warn" role="listitem"><strong>65 to 84 or Fixable Gate</strong><span>Revision Requested</span></div>
+          <div class="verdict-pill verdict-fail" role="listitem"><strong>Below 65 or Fails G5</strong><span>Major Rewrite</span></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Dimension</th>
+                <th>What Agents &amp; Humans Look For (10/10)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Problem-First Title &amp; Headings</strong></td><td>Clear title matching the developer problem (retrievable even without naming GCP upfront) plus self-contained headings.</td></tr>
+              <tr><td>2</td><td><strong>Quick Spec Block &amp; Metadata</strong></td><td>Compact top block listing problem solved, GCP services, SDK/CLI versions, tested date, IAM roles, and repo link.</td></tr>
+              <tr><td>3</td><td><strong>Code Completeness &amp; CLI Flags</strong></td><td>Full fenced blocks with imports, pinned dependencies, upfront API enablement, <code>--region</code>, <code>--quiet</code>, and cleanup commands.</td></tr>
+              <tr><td>4</td><td><strong>Verification Steps &amp; Outputs</strong></td><td>Reproducible <code>curl</code>, test, or <code>gcloud describe</code> checks along with sample expected outputs.</td></tr>
+              <tr><td>5</td><td><strong>Companion Repo &amp; Agent Handoff</strong></td><td>Public GitHub repo with <code>README.md</code>, <code>.env.example</code>, pinned deps, <code>AGENTS.md</code>, and <code>llms.txt</code>.</td></tr>
+              <tr><td>6</td><td><strong>Visual &amp; Diagram Text Captions</strong></td><td>Every diagram or screenshot includes a 2 to 3 sentence text explanation of components, flow, and auth boundaries.</td></tr>
+              <tr><td>7</td><td><strong>Accuracy &amp; Security/IAM Hygiene</strong></td><td>Matches current official docs; uses least-privilege IAM, ADC/WIF, and <code>--no-invoker-iam-check</code> where public access is intentional.</td></tr>
+              <tr><td>8</td><td><strong>Clarity &amp; Honest Tradeoffs</strong></td><td>Clear plain-English mental model plus a dedicated "When NOT to Use This (Tradeoffs)" section.</td></tr>
+              <tr><td>9</td><td><strong>Troubleshooting &amp; Error Fixes</strong></td><td>At least 2 concrete error messages or HTTP/IAM codes with root cause and verified fix.</td></tr>
+              <tr><td>10</td><td><strong>Plain-English Readability</strong></td><td>Everyday scenario first, acronyms defined on first use, zero marketing fluff, zero Unicode em dashes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="example" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>What the Pre-Submission Scorecard Looks Like</h2>
+          <p>The reviewer reports exact quotes and file lines rather than vague suggestions.</p>
+        </div>
+        <div class="code-block-wrap">
+          <div class="code-header">
+            <span>Sample Reviewer Output</span>
+            <button type="button" class="copy-btn" data-copy-target="sample-output-code">Copy Sample</button>
+          </div>
+          <pre><code id="sample-output-code">Verdict: Revision Requested (71 / 100 | 4/5 Hard Gates Pass, 1 Fail)
+
+Hard Gates:
+- G1 (No Secrets or Personal IDs): PASS
+- G2 (Accessible to Agents): PASS (non-paywalled draft + public README.md)
+- G3 (Current SDKs, Flags &amp; Auth): FAIL -> Line 44 uses `google-generativeai`; line 88 uses `--allow-unauthenticated` without `--region` or `--quiet`.
+- G4 (Zero Screenshot-Only Code): PASS
+- G5 (Real Engineering Substance): PASS
+
+Top 3 Highest-Impact Fixes:
+1. Replace `import google.generativeai` with `from google import genai` (`google-genai`).
+2. Update deploy command to include `gcloud services enable`, `--region "$REGION"`, `--no-invoker-iam-check`, and `--quiet`.
+3. Add a 2-sentence text caption below Figure 1 explaining Cloud Run to Cloud SQL auth.
+
+Reply "Apply these fixes" to auto-generate the Quick Spec Block, updated code blocks, and companion AGENTS.md.</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Google Cloud Medium Writer Kit | Apache-2.0 License</p>
+      <div class="footer-links">
+        <a href="https://github.com/rominirani/google-cloud-medium-writer" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/EDITORIAL_GUIDELINES.md" rel="noopener noreferrer">Editorial Guidelines</a>
+        <a href="https://github.com/rominirani/google-cloud-medium-writer/blob/main/guides/REVIEW_RUBRIC.md" rel="noopener noreferrer">Full Rubric</a>
+        <a href="https://medium.com/google-cloud" rel="noopener noreferrer">Google Cloud Medium</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

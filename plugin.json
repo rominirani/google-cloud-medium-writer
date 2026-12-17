@@ -1,0 +1,17 @@
+{
+  "name": "google-cloud-medium-writer",
+  "displayName": "Google Cloud Medium Writer Kit",
+  "version": "1.0.0",
+  "description": "Pre-submission reviewer skill and rubric for Google Cloud Medium contributors: scores drafts on human clarity, agent readiness, current GCP SDKs/CLI flags, security hygiene, and companion repos.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Romin Irani"
+  },
+  "homepage": "https://rominirani.github.io/google-cloud-medium-writer/",
+  "repository": "https://github.com/rominirani/google-cloud-medium-writer",
+  "suggestedPrompts": [
+    "Review my article draft and companion repo before I submit to Google Cloud Medium",
+    "Run the 5 Hard Gate checks on this draft to catch stale GCP SDKs, flags, or leaked project IDs",
+    "Generate a Quick Spec Block, problem-first headings, and companion AGENTS.md for my tutorial"
+  ]
+}

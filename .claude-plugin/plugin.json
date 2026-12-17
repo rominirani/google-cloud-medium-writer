@@ -1,0 +1,19 @@
+{
+  "name": "google-cloud-medium-writer",
+  "version": "1.0.0",
+  "description": "Pre-submission reviewer skill and rubric for Google Cloud Medium contributors: scores drafts on human clarity, agent readiness, current GCP SDKs/CLI flags, security hygiene, and companion repos.",
+  "author": {
+    "name": "Romin Irani"
+  },
+  "homepage": "https://rominirani.github.io/google-cloud-medium-writer/",
+  "repository": "https://github.com/rominirani/google-cloud-medium-writer",
+  "license": "Apache-2.0",
+  "keywords": [
+    "google-cloud",
+    "medium",
+    "technical-writing",
+    "agent-ready",
+    "skill",
+    "rubric"
+  ]
+}
